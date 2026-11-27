@@ -1,0 +1,87 @@
+export const jaJP = {
+    locale: 'ja-JP',
+    currency: 'JPY',
+    common: {
+        appName: 'Planej.ai',
+        simulate: 'シミュレーション',
+        history: '履歴',
+        new: '新規',
+        back: '戻る',
+        next: '次へ',
+        remove: '削除',
+        clearHistory: '履歴をクリア',
+        darkMode: 'ダークモード',
+        lightMode: 'ライトモード',
+        months: 'ヶ月',
+    },
+    hero: {
+        title: 'あなたの将来の財務をシミュレーションしましょう',
+        description: 'いくつかの質問に答えて、パーソナライズされた財務の洞察を得ましょう。',
+    },
+    progress: {
+        step: '{total}ステップ中の{current}ステップ',
+    },
+    form: {
+        generateSimulation: 'シミュレーションを生成',
+        income: {
+            title: '月収総額',
+            question: '毎月あなたの口座に入金される金額はいくらですか（すべてのソースからの合計）？',
+            placeholder: '例：300,000',
+        },
+        expenses: {
+            title: '固定生活費',
+            question: '固定費（家賃、光熱費など）に毎月いくら使っていますか？',
+            placeholder: '例：120,000',
+        },
+        debts: {
+            title: '借金/分割払い',
+            question: '分割払いまたはローンからの毎月の義務はありますか？',
+            placeholder: '例：30,000',
+        },
+        goalName: {
+            title: '目標名',
+            question: 'どの目標を達成したいですか？',
+            placeholder: '例：海外旅行',
+        },
+        goalAmount: {
+            title: '目標金額',
+            question: 'この目標を達成するにはいくらかかりますか？',
+            placeholder: '例：500,000',
+        },
+        goalDeadline: {
+            title: '目標期限',
+            question: 'この目標を何ヶ月で達成する予定ですか？',
+            placeholder: '例：12',
+        },
+    },
+    result: {
+        eyebrow: 'シミュレーション結果',
+        noSimulationTitle: 'シミュレーションが見つかりません',
+        noSimulationDescription: '結果ページを開く前にフォームを完了してください。',
+        startSimulation: 'シミュレーションを開始',
+        target: '目標',
+        availableMonthly: '毎月利用可能',
+        suggestedMonthlySavings: '推奨月間貯蓄額',
+        goalAmount: '目標金額',
+        needsAdjustmentTitle: 'この目標には調整が必要です',
+        needsAdjustmentDescription: 'あなたの現在の財務状況では、この目標を達成することはできません。目標金額、期限、または支出を調整することを検討してください。',
+        estimatedTime: '目標達成までの推定時間',
+        reachEarlier: '予定より早く達成',
+        reachLater: '予定より遅く達成',
+        insufficientSavings: '毎月の利用可能金額が目標期限を達成するには不十分です。',
+        newSimulation: '新しいシミュレーション',
+        viewHistory: '履歴を見る',
+    },
+    history: {
+        eyebrow: 'シミュレーション履歴',
+        title: '履歴',
+        noSimulationsTitle: 'シミュレーションが見つかりません',
+        noSimulationsDescription: '履歴を表示する前に、少なくとも1つのシミュレーションを完了してください。',
+        clearHistory: '履歴をクリア',
+        remove: '削除',
+        goal: '目標',
+        availableMonthly: '毎月利用可能',
+    },
+    } as const 
+    export type Translation = typeof jaJP
+    

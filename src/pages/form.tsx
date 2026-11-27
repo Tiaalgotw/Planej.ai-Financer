@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+import { FormStep } from '../component/shared/layout/formstep'
+import { StepProgress } from '../component/shared/progress'
+import {
+  simulationFormSteps,
+  type SimulationFormData,
+  type SimulationRecord,
+} from '../data/simulation'
+import { useLanguage } from '../languages/useLanguage'
+
+export function SimulationForm() {
+  const navigate = useNavigate()
+  const { language, t } = useLanguage()
+  const [currentStepIndex, setCurrentStepIndex] = useState(0)
+  const [answers, setAnswers] = useState<Partial<SimulationFormData>>({})
+
+  const step = simulationFormSteps[currentStepIndex]
+  const isLastStep = currentStepIndex === simulationFormSteps.length - 1
+
+  const currencyPrefix = {
+    'en-US': '$',
+    'pt-BR': 'R$',
+    'ja-JP': '¥',
+  }[language]
+
+  const hasCurrencyInput = ['income', 'expenses', 'debts', 'goalAmount'].includes(step.id)
+  const isDeadlineInput = step.id === 'goalDeadline'
+
+  const handleNext = (value: string) => {
+    const nextAnswers = {
+      ...answers,
+      [step.id]: value,
+    }
+
+    setAnswers(nextAnswers)
+
+    if (isLastStep) {
+      const completedAnswers = nextAnswers as SimulationFormData
+      const record: SimulationRecord = {
+        ...completedAnswers,
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+      }
+
+      void navigate('/result', {
+        state: { record },
+      })
+      return
+    }
+
+    setCurrentStepIndex((index) => index + 1)
+  }
+
+  const handleBack = () => {
+    setCurrentStepIndex((index) => Math.max(0, index - 1))
+  }
+
+  return (
+    <div className="mx-auto mt-2 max-w-2xl px-4 pb-8 pt-1">
+      <StepProgress
+        currentStep={currentStepIndex + 1}
+        totalSteps={simulationFormSteps.length}
+      />
+
+      <div className="mt-8">
+        <FormStep
+          key={step.id}
+          {...step}
+          title={t(`form.${step.id}.title`)}
+          question={t(`form.${step.id}.question`)}
+          inputProps={{
+            ...step.inputProps,
+            placeholder: t(`form.${step.id}.placeholder`),
+            prefix: hasCurrencyInput ? currencyPrefix : undefined,
+            suffix: isDeadlineInput ? t('common.months') : undefined,
+          }}
+          submitButtonProps={
+            isLastStep
+              ? {
+                  label: t('form.generateSimulation'),
+                  emojiIcon: '✨',
+                }
+              : undefined
+          }
+          initialValue={answers[step.id] ?? ''}
+          hideBackButton={currentStepIndex === 0}
+          onBack={handleBack}
+          onNext={handleNext}
+        />
+      </div>
+    </div>
+  )
+}

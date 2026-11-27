@@ -1,0 +1,87 @@
+export const enUS = {
+  locale: 'en-US',
+  currency: 'USD',
+  common: {
+    appName: 'Planej.ai',
+    simulate: 'Simulate',
+    history: 'History',
+    new: 'New',
+    back: 'Back',
+    next: 'Next',
+    remove: 'Remove',
+    clearHistory: 'Clear history',
+    darkMode: 'Dark',
+    lightMode: 'Light',
+    months: 'months',
+  },
+  hero: {
+    title: "Let's simulate your financial future",
+    description: 'Answer a few questions to get personalized financial insights.',
+  },
+  progress: {
+    step: 'Step {current} of {total}',
+  },
+  form: {
+    generateSimulation: 'Generate simulation',
+    income: {
+      title: 'Gross monthly income',
+      question: 'How much is deposited into your account each month (total from all sources)?',
+      placeholder: 'e.g. 5,000.00',
+    },
+    expenses: {
+      title: 'Fixed living expenses',
+      question: 'How much do you spend monthly on fixed costs (rent, bills, etc)?',
+      placeholder: 'e.g. 2,000.00',
+    },
+    debts: {
+      title: 'Debts / installments',
+      question: 'Do you have any monthly obligations from installments or loans?',
+      placeholder: 'e.g. 500.00',
+    },
+    goalName: {
+      title: 'Goal name',
+      question: 'What goal do you want to achieve?',
+      placeholder: 'e.g. Trip to Japan',
+    },
+    goalAmount: {
+      title: 'Goal amount',
+      question: 'How much does achieving this goal cost?',
+      placeholder: 'e.g. 15,000.00',
+    },
+    goalDeadline: {
+      title: 'Target deadline',
+      question: 'In how many months do you plan to reach this goal?',
+      placeholder: 'e.g. 12',
+    },
+  },
+  result: {
+    eyebrow: 'Simulation result',
+    noSimulationTitle: 'No simulation found',
+    noSimulationDescription: 'Complete the form before opening the result page.',
+    startSimulation: 'Start a simulation',
+    target: 'Target',
+    availableMonthly: 'Available each month',
+    suggestedMonthlySavings: 'Suggested monthly savings',
+    goalAmount: 'Goal amount',
+    needsAdjustmentTitle: 'This goal needs an adjustment',
+    needsAdjustmentDescription: 'Your expenses and debts are equal to or greater than your income. Reduce monthly costs or increase income to create space for savings.',
+    estimatedTime: 'Estimated time',
+    reachEarlier: 'You may reach this goal earlier than planned.',
+    reachLater: 'You may reach this goal later than planned.',
+    insufficientSavings: 'Your monthly available money is not enough to meet the target deadline.',
+    newSimulation: 'New simulation',
+    viewHistory: 'View history',
+  },
+  history: {
+    eyebrow: 'Your simulations',
+    title: 'History',
+    noSimulationsTitle: 'No simulations yet',
+    noSimulationsDescription: 'Complete a simulation and it will appear here automatically.',
+    clearHistory: 'Clear history',
+    remove: 'Remove',
+    goal: 'Goal',
+    availableMonthly: 'Available monthly',
+  },
+} as const
+
+export type Translation = typeof enUS

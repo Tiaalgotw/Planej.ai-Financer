@@ -91,6 +91,13 @@ export function HistoricPage() {
                 record.goalDeadline,
               )
 
+              const recordCurrencyConfig = {
+                locale: record.locale,
+                currency: record.currency,
+              }
+              const recordMoney = (value: number) =>
+                formatCurrency(value, recordCurrencyConfig.locale, recordCurrencyConfig.currency)
+
               return (
                 <article
                   key={record.id}
@@ -102,7 +109,7 @@ export function HistoricPage() {
                     onClick={() => openResult(record)}
                   >
                     <p className="text-muted-foreground text-xs">
-                      {new Date(record.createdAt).toLocaleDateString(currencyConfig.locale)}
+                      {new Date(record.createdAt).toLocaleDateString(record.locale)}
                     </p>
                     <h2 className="text-foreground mt-1 text-xl font-bold">
                       {record.goalName}
@@ -110,7 +117,7 @@ export function HistoricPage() {
                     <div className="mt-4 flex items-center justify-between">
                       <span className="text-muted-foreground text-sm">{t('history.goal')}</span>
                       <span className="text-foreground font-semibold">
-                        {money(calculation.goalAmount)}
+                        {recordMoney(calculation.goalAmount)}
                       </span>
                     </div>
                     <div className="mt-2 flex items-center justify-between">
@@ -118,7 +125,7 @@ export function HistoricPage() {
                         {t('history.availableMonthly')}
                       </span>
                       <span className="text-foreground font-semibold">
-                        {money(calculation.monthlyAvailable)}
+                        {recordMoney(calculation.monthlyAvailable)}
                       </span>
                     </div>
                   </button>

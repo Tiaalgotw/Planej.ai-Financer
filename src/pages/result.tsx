@@ -19,11 +19,13 @@ export function ResultPage() {
   const state = location.state as ResultLocationState | null
   const record = state?.record
 
-  const currencyConfig = {
-    'en-US': { locale: 'en-US', currency: 'USD' },
-    'pt-BR': { locale: 'pt-BR', currency: 'BRL' },
-    'ja-JP': { locale: 'ja-JP', currency: 'JPY' },
-  }[language]
+  const currencyConfig = record
+    ? { locale: record.locale, currency: record.currency }
+    : {
+        'en-US': { locale: 'en-US', currency: 'USD' },
+        'pt-BR': { locale: 'pt-BR', currency: 'BRL' },
+        'ja-JP': { locale: 'ja-JP', currency: 'JPY' },
+      }[language]
 
   useEffect(() => {
     if (record) {
@@ -62,7 +64,8 @@ export function ResultPage() {
     record.goalDeadline,
   )
 
-  const isAheadOfSchedule = (calculation.monthsDifference ?? 0) >= 0
+  const monthsDifference = calculation.monthsDifference
+
   const money = (value: number) =>
     formatCurrency(value, currencyConfig.locale, currencyConfig.currency)
 
@@ -107,7 +110,7 @@ export function ResultPage() {
       </div>
 
       <section className="bg-card mt-6 rounded-2xl p-6 shadow-[4px_4px_18px_0px_rgba(0,0,0,0.12)]">
-        {calculation.estimatedGoalMonths === null ? (
+        {calculation.status === 'no-capacity' ? (
           <>
             <h2 className="text-foreground text-xl font-bold">
               {t('result.needsAdjustmentTitle')}
@@ -122,11 +125,18 @@ export function ResultPage() {
               {t('result.estimatedTime')}: {calculation.estimatedGoalMonths} {t('common.months')}
             </h2>
             <p className="text-muted-foreground mt-2">
-              {calculation.isGoalAchievable
-                ? isAheadOfSchedule
-                  ? `${t('result.reachEarlier')} ${calculation.monthsDifference ?? 0} ${t('common.months')}.`
-                  : `${t('result.reachLater')} ${money(Math.max(0, calculation.requiredMonthlySavings - calculation.monthlyAvailable))}`
-                : t('result.insufficientSavings')}
+              {calculation.status === 'insufficient'
+                ? `${t('result.insufficientSavings')} ${t('result.reachLater', {
+                    amount: money(Math.max(
+                      0,
+                      calculation.requiredMonthlySavings - calculation.monthlyAvailable,
+                    )),
+                  })}`
+                : calculation.status === 'ahead-of-schedule'
+                  ? t('result.reachEarlier', {
+                      months: String(monthsDifference ?? 0),
+                    })
+                  : t('result.onSchedule')}
             </p>
           </>
         )}

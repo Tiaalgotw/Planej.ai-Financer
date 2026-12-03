@@ -53,6 +53,11 @@ export const jaJP = {
             question: 'この目標を何ヶ月で達成する予定ですか？',
             placeholder: '例：12',
         },
+        validation: {
+            required: '値を入力してください。',
+            positiveAmount: '0より大きい金額を入力してください。',
+            deadline: '1から120までの整数ヶ月を入力してください。',
+        },
     },
     result: {
         eyebrow: 'シミュレーション結果',
@@ -66,8 +71,9 @@ export const jaJP = {
         needsAdjustmentTitle: 'この目標には調整が必要です',
         needsAdjustmentDescription: 'あなたの現在の財務状況では、この目標を達成することはできません。目標金額、期限、または支出を調整することを検討してください。',
         estimatedTime: '目標達成までの推定時間',
-        reachEarlier: '予定より早く達成',
-        reachLater: '予定より遅く達成',
+        reachEarlier: '予定より{months}ヶ月早く達成できます。',
+        reachLater: '目標期限を守るには、毎月の貯蓄額を{amount}増やしてください。',
+        onSchedule: '目標は期限どおりに達成できます。',
         insufficientSavings: '毎月の利用可能金額が目標期限を達成するには不十分です。',
         newSimulation: '新しいシミュレーション',
         viewHistory: '履歴を見る',
@@ -84,4 +90,4 @@ export const jaJP = {
     },
     } as const 
     export type Translation = typeof jaJP
-    
+

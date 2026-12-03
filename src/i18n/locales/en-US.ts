@@ -53,6 +53,11 @@ export const enUS = {
       question: 'In how many months do you plan to reach this goal?',
       placeholder: 'e.g. 12',
     },
+    validation: {
+      required: 'Please enter a value.',
+      positiveAmount: 'Enter an amount greater than zero.',
+      deadline: 'Enter a whole number from 1 to 120 months.',
+    },
   },
   result: {
     eyebrow: 'Simulation result',
@@ -66,8 +71,9 @@ export const enUS = {
     needsAdjustmentTitle: 'This goal needs an adjustment',
     needsAdjustmentDescription: 'Your expenses and debts are equal to or greater than your income. Reduce monthly costs or increase income to create space for savings.',
     estimatedTime: 'Estimated time',
-    reachEarlier: 'You may reach this goal earlier than planned.',
-    reachLater: 'You may reach this goal later than planned.',
+    reachEarlier: 'You may reach this goal {months} months earlier than planned.',
+    reachLater: 'Increase monthly savings by {amount} to meet the target deadline.',
+    onSchedule: 'You can reach this goal exactly by the target deadline.',
     insufficientSavings: 'Your monthly available money is not enough to meet the target deadline.',
     newSimulation: 'New simulation',
     viewHistory: 'View history',

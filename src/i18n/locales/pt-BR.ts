@@ -26,12 +26,12 @@ export const ptBR = {
         income: {
             title: "Renda mensal bruta",
             question: "Quanto é depositado na sua conta todo mês (total de todas as fontes)?",
-            placeholder: "Ex R$ 1.200,00",
+            placeholder: "Ex R$ 1.600,00",
             },
             expenses: {
                 title: "Despesas fixas",
                 question: "Quanto você gasta mensalmente com custos fixos (aluguel, contas, etc)?",
-                placeholder: "Ex R$ 1,000,00",
+                placeholder: "Ex R$ 1.000,00",
             },
             debts: {
                 title: "Dívidas / parcelas",
@@ -53,6 +53,11 @@ export const ptBR = {
                 question: "Em quantos meses você pretende alcançar esta meta?",
                 placeholder: "Ex 12",
             },
+            validation: {
+                required: "Informe um valor.",
+                positiveAmount: "Informe um valor maior que zero.",
+                deadline: "Informe um número inteiro de 1 a 120 meses.",
+            },
         },
         result: {
             eyebrow: "Resultado da simulação",
@@ -66,8 +71,9 @@ export const ptBR = {
             needsAdjustmentTitle: "Esta meta precisa de um ajuste.",
             needsAdjustmentDescription: "O valor da meta ou o prazo não são compatíveis com a sua situação financeira atual. Considere ajustar o valor da meta ou o prazo para torná-la mais realista.",
             estimatedTime: "Tempo estimado",
-            reachEarlier: "Você pode alcançar sua meta mais cedo do que o planejado.",
-            reachLater: "Você pode alcançar sua meta mais tarde do que o planejado.",
+            reachEarlier: "Você pode alcançar esta meta {months} meses antes do prazo.",
+            reachLater: "Aumente a poupança mensal em {amount} para cumprir o prazo.",
+            onSchedule: "Você pode alcançar esta meta exatamente no prazo.",
             insufficientSavings: "O valor disponível mensalmente não é suficiente para atingir o prazo da meta.",
             newSimulation: "Nova simulação",
             viewHistory: "Ver histórico",
@@ -87,8 +93,8 @@ export const ptBR = {
 export type Translation = typeof ptBR
 
 
-            
 
-    
+
+
 
 

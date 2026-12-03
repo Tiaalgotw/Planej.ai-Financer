@@ -2,7 +2,10 @@ import { ArrowLeft, ArrowRight, type LucideIcon } from 'lucide-react'
 import { type SyntheticEvent, useState } from 'react'
 import { Button } from '../button'
 import { Input, type InputProps } from '../input'
-import { formatCurrencyMask } from '../../../utils/currency'
+import {
+  formatCurrencyMask,
+  parseCurrencyInput,
+} from '../../../utils/currency'
 import { useLanguage } from '../../../languages/useLanguage'
 
 export interface FormStepProps {
@@ -19,7 +22,7 @@ export interface FormStepProps {
 
 interface ActionsButtonsProps {
   onBack: () => void
-  onNext: (value: string) => void
+  onNext: (value: string | number) => void
   hideBackButton?: boolean
   initialValue?: string
 }
@@ -36,6 +39,7 @@ export function FormStep({
   onNext,
 }: FormStepProps & ActionsButtonsProps) {
   const [inputValue, setInputValue] = useState(initialValue)
+  const [error, setError] = useState('')
   const { language, t } = useLanguage()
 
   const currencyByLanguage = {
@@ -47,11 +51,38 @@ export function FormStep({
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (!inputValue) {
+    if (!inputValue.trim()) {
+      setError(t('form.validation.required'))
       return
     }
 
-    onNext(inputValue)
+    const isCurrency = Boolean(inputProps.prefix)
+
+    if (isCurrency) {
+      const currencyConfig = currencyByLanguage[language]
+      const amount = parseCurrencyInput(inputValue, currencyConfig.currency)
+      if (amount <= 0) {
+        setError(t('form.validation.positiveAmount'))
+        return
+      }
+      setError('')
+      onNext(amount)
+      return
+    }
+
+    if (inputProps.type === 'number') {
+      const numberValue = Number(inputValue)
+      if (!Number.isInteger(numberValue) || numberValue < 1 || numberValue > 120) {
+        setError(t('form.validation.deadline'))
+        return
+      }
+      setError('')
+      onNext(numberValue)
+      return
+    }
+
+    setError('')
+    onNext(inputValue.trim())
   }
 
   return (
@@ -70,6 +101,8 @@ export function FormStep({
           {...inputProps}
           value={inputValue}
           onChange={(e) => {
+            setError('')
+
             const hasCurrency = Boolean(
               inputProps.prefix &&
                 (inputProps.prefix.includes('$') ||
@@ -91,7 +124,14 @@ export function FormStep({
 
             setInputValue(e.target.value)
           }}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? 'form-step-error' : undefined}
         />
+        {error && (
+          <span id="form-step-error" role="alert" className="text-sm text-red-500">
+            {error}
+          </span>
+        )}
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
           {!hideBackButton && (
             <Button
@@ -108,7 +148,6 @@ export function FormStep({
             type="submit"
             variant="primary"
             icon={!submitButtonProps ? ArrowRight : undefined}
-            disabled={!inputValue}
             className="order-1 flex-1 sm:order-2"
           >
             {submitButtonProps?.label ?? t('common.next')}
